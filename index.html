@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f4f1">
+<meta name="description" content="Kallanum Policum — pass-and-play Malayalam and English party game">
+<link rel="icon" type="image/png" href="logo.png">
+<title>കള്ളനും പോലീസും · Kallanum Policum</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap');
+  :root{--primary:#a96118;--primary-dark:#85490e;--ink:#292b2e;--muted:#73777b;--line:#e7e7e3;--page:#f4f4f1;--surface:#fff;--soft:#f7f7f4;--yes:#28734f;--no:#bd4540;--shadow:0 8px 28px rgba(28,31,32,.07);--radius:20px}
+  *{box-sizing:border-box}html{min-height:100%;background:var(--page);scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;color:var(--ink);font-family:"Noto Sans Malayalam","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  button,input{font:inherit}button{touch-action:manipulation;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #a9611847;outline-offset:2px}
+  .shell{width:min(100%,680px);margin:0 auto;padding:14px 16px 34px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink);margin:0 2px 16px;min-height:48px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}.header-logo{width:42px;height:42px;object-fit:contain;flex:none}.brand h1{font-size:16px;line-height:1.2;margin:0;font-weight:800}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:700;margin-top:3px;letter-spacing:.07em}.top-pill{font-size:10px;font-weight:800;letter-spacing:.09em;border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:#606367;white-space:nowrap;background:var(--surface)}
+  .card{background:var(--surface);border:1px solid #eaeae7;border-radius:var(--radius);padding:clamp(20px,5vw,30px);box-shadow:var(--shadow);position:relative;overflow:hidden;min-height:300px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:850;color:var(--primary);margin:1px 0 8px}.title{font-size:clamp(25px,7vw,33px);line-height:1.25;margin:0 0 9px;color:var(--ink);font-weight:850;letter-spacing:-.025em;overflow-wrap:anywhere}.lead{font-size:14px;line-height:1.65;color:#666b6e;margin:0 0 20px}.bilingual{display:block;font-size:.72em;font-weight:650;color:var(--muted);margin-top:5px;letter-spacing:0;line-height:1.5}
+  .setup-logo{text-align:center;margin:0 auto 18px}.setup-logo img{display:block;width:min(100%,240px);height:auto;max-height:220px;object-fit:contain;margin:auto}.logo-fallback{font-weight:850;color:var(--primary);font-size:22px;line-height:1.4}.logo-fallback[hidden]{display:none}
+  .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 10px}.section-head h2{font-size:15px;line-height:1.4;margin:0;color:var(--ink)}.count{font-size:12px;color:var(--muted);font-weight:750;white-space:nowrap}
+  .players{display:grid;gap:9px}.player-row{display:flex;align-items:center;gap:8px}.player-number{width:29px;height:42px;display:grid;place-items:center;font-weight:750;font-size:11px;color:#777b7e;flex:none}.player-input{width:100%;min-width:0;border:1px solid #dedfdb;background:#fff;border-radius:12px;padding:12px 13px;color:var(--ink);outline:none;min-height:46px}.player-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #a9611816}.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#f7f7f5;color:#6f7274;font-size:20px;font-weight:600;flex:none}.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+  .add-btn,.quiet-btn,.primary-btn,.yes-btn,.no-btn,.done-btn{border:0;border-radius:13px;font-weight:780;transition:transform .14s ease,background-color .18s ease,box-shadow .18s ease;min-height:52px}.add-btn:active,.quiet-btn:active,.primary-btn:active,.yes-btn:active,.no-btn:active,.done-btn:active{transform:scale(.985)}.add-btn{width:100%;margin-top:10px;background:#f6f6f3;color:#555a5d;border:1px dashed #c9cbc7}.add-btn:disabled{opacity:.45;cursor:not-allowed}.primary-btn{width:100%;background:var(--primary);color:#fff;box-shadow:0 5px 12px #a9611828;padding:14px 18px;font-size:15px}.primary-btn:hover{background:var(--primary-dark)}.primary-btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}.quiet-btn{background:#f0f0ed;color:#4d5153;padding:12px 16px}.button-row{display:flex;gap:10px;flex-wrap:wrap}.button-row>*{flex:1;min-width:140px}.rule-note{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;background:#f7f7f4;border:1px solid #ededea;border-radius:13px;color:#65696b;font-size:12px;line-height:1.6;margin:15px 0 18px}.rule-note b{color:#3c3f41;font-weight:800}
+  .role-preview{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}.role-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:#fafaf8;border-radius:999px;padding:7px 10px;font-size:11px;line-height:1.4;color:#4f5355}.role-chip b{font-weight:800}.role-chip em{font-style:normal;color:var(--muted)}
+  .pass-bubble{margin:16px 0 14px;padding:17px 15px;border-radius:15px;background:#f8f8f5;border:1px solid var(--line);text-align:center}.pass-bubble strong{display:block;font-size:21px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}.pass-bubble span{display:block;color:var(--muted);font-size:13px;margin-top:5px;font-weight:600;line-height:1.5}
+  .scratch-wrap{position:relative;width:100%;max-width:440px;aspect-ratio:1.76;height:auto;max-height:250px;margin:18px auto 12px;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#f7f8f7,#e5e7e7 56%,#d5d8d9);box-shadow:inset 0 0 0 1px #c8cbcc,0 5px 16px rgba(20,24,26,.08);touch-action:none;user-select:none;-webkit-user-select:none}
+  .role-under{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:18px;color:var(--ink);background:#fff}.role-seal{font-size:11px;margin-bottom:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-weight:800}.role-under .role-ml{font-size:clamp(26px,8vw,36px);line-height:1.35;font-weight:850}.role-under .role-en{font-size:19px;font-weight:750;margin-top:4px}.role-under .points{font-size:14px;margin-top:9px;font-weight:700;color:#6b6f72}
+  #scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.scratch-hint{max-width:440px;margin:0 auto 14px;text-align:center;font-size:12px;line-height:1.6;color:var(--muted)}.scratch-hint b{color:#4d5153;font-weight:800}
+  .done-btn{width:100%;max-width:440px;display:block;margin:0 auto;background:var(--primary);color:#fff;padding:14px;font-size:15px}.done-btn:hover{background:var(--primary-dark)}.done-btn:disabled{opacity:.42;cursor:not-allowed}.progress-track{height:5px;border-radius:10px;background:#ececea;overflow:hidden;margin:19px 0 7px}.progress-fill{height:100%;background:var(--primary);border-radius:inherit;transition:width .25s ease}.progress-label{font-size:11px;color:var(--muted);text-align:right;font-weight:700}
+  .police-card{padding:18px;background:#f7f7f4;border:1px solid var(--line);border-radius:15px;text-align:center;margin:18px 0}.police-card small{color:var(--muted);font-size:10px;letter-spacing:.1em;font-weight:800}.police-card .person{font-size:23px;line-height:1.4;font-weight:850;color:var(--ink);margin-top:6px;overflow-wrap:anywhere}.question{font-size:17px;line-height:1.5;text-align:center;font-weight:800;margin:20px 0;color:var(--ink)}.guess-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.yes-btn,.no-btn{min-height:72px;padding:12px 10px;font-size:16px;line-height:1.35;color:#fff}.yes-btn{background:var(--yes)}.no-btn{background:var(--no)}.yes-btn span,.no-btn span{display:block;font-size:11px;font-weight:650;opacity:.95;margin-top:4px;line-height:1.5}.undo-row{display:flex;justify-content:center;margin:8px 0}.undo-btn{border:0;background:transparent;color:#55595c;text-decoration:underline;text-underline-offset:3px;font-weight:700;padding:10px;font-size:13px}
+  .score-list{display:grid;gap:0;margin:11px 0 16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.score-head{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(82px,auto) minmax(72px,auto);gap:8px;align-items:center;padding:10px 12px;background:#f6f6f3;color:#707477;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.score-row{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(82px,auto) minmax(72px,auto);gap:8px;align-items:center;padding:11px 12px;background:#fff;border-top:1px solid #eeeeeb}.score-head span:first-child{grid-column:1 / span 2;text-align:left}.score-head span:nth-child(2),.score-head span:last-child{text-align:right}.score-head.final-head{grid-template-columns:42px minmax(0,1fr) minmax(72px,auto)}.score-list.final-list .score-row,.score-list.resume-list .score-row{grid-template-columns:42px minmax(0,1fr) minmax(72px,auto)}.score-list.final-list .score-row>div:nth-child(2),.score-list.resume-list .score-row>div:nth-child(2){min-width:0}.score-list.final-list .score-total,.score-list.resume-list .score-total{text-align:right}.score-rank{width:28px;height:28px;border-radius:9px;background:#f2f2ef;display:grid;place-items:center;font-weight:800;color:#64686a;font-size:12px}.score-name{font-weight:800;color:#303336;overflow-wrap:anywhere;font-size:13px;line-height:1.45}.score-role{font-size:11px;color:#707578;margin-top:3px;line-height:1.5}.score-numbers{text-align:right;white-space:nowrap}.score-round{font-size:11px;color:#6f7376}.score-total{font-size:16px;font-weight:850;color:#303336;margin-top:1px}.round-chip{display:inline-block;border-radius:999px;background:#f4f4f1;color:#55595c;border:1px solid var(--line);padding:7px 12px;font-weight:750;font-size:11px}.winner-box{padding:17px;border-radius:15px;background:#f8f7f2;border:1px solid #e7e5dd;text-align:center;margin:16px 0}.winner-box h2{margin:2px 0 7px;color:var(--primary-dark);font-size:23px;line-height:1.35}.winner-names{font-size:18px;font-weight:850;color:#303336;overflow-wrap:anywhere;line-height:1.5}.winner-box p{font-size:12px;line-height:1.5;margin:8px 0 0;color:var(--muted)}.score-row.winner{background:#fbf8ee}.score-row.winner .score-rank{background:#efe8d4;color:var(--primary-dark)}
+  .notice{padding:12px 14px;border-radius:12px;background:#f7f7f4;color:#5e6264;font-size:12px;line-height:1.65;margin:12px 0 16px;border:1px solid var(--line)}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:#303336;color:white;border:1px solid #ffffff24;border-radius:12px;padding:12px 16px;font-size:12px;font-weight:700;box-shadow:0 6px 22px rgba(0,0,0,.16);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:20;width:max-content;max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+  .footer{text-align:center;color:#7c8082;font-size:10px;margin:13px 8px 0;line-height:1.6}
+  .splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--page);padding:24px;opacity:1;visibility:visible;transition:opacity .3s ease,visibility .3s ease}.splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}.splash-content{width:min(78vw,370px);display:flex;flex-direction:column;align-items:center;gap:25px}.splash-logo-stage{position:relative;width:min(100%,330px);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}.splash-logo{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.9);animation:logo-arrive .55s ease-out forwards}.splash-fallback{font-size:clamp(23px,7vw,34px);text-align:center;color:var(--ink);font-weight:850;line-height:1.45;animation:logo-arrive .55s ease-out forwards}.splash-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(108deg,transparent 39%,rgba(255,255,255,0) 44%,rgba(255,255,255,.52) 50%,rgba(255,255,255,0) 56%,transparent 61%);transform:translateX(-120%);animation:shine-sweep .9s ease-in-out .5s 1 forwards;-webkit-mask:url('logo.png') center/contain no-repeat;mask:url('logo.png') center/contain no-repeat}.splash-progress{width:min(72vw,270px);height:3px;background:#e4e4e0;border-radius:4px;overflow:hidden}.splash-progress span{display:block;width:0;height:100%;background:var(--primary);animation:progress-fill 1.65s linear forwards}.splash-skip{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));border:0;background:transparent;color:#7a7e80;font-size:11px;padding:10px 16px}
+  @keyframes logo-arrive{to{opacity:1;transform:scale(1)}}@keyframes shine-sweep{to{transform:translateX(120%)}}@keyframes progress-fill{to{width:100%}}
+  @media(max-width:430px){.shell{padding:10px 10px calc(24px + env(safe-area-inset-bottom))}.topbar{gap:7px;margin-bottom:11px}.header-logo{width:36px;height:36px}.brand{gap:7px}.brand h1{font-size:14px}.brand small{font-size:8px}.top-pill{font-size:8px;letter-spacing:.03em;padding:7px 8px}.card{padding:18px 14px;border-radius:17px;min-height:0}.title{font-size:clamp(23px,7vw,30px)}.lead{font-size:13px}.scratch-wrap{aspect-ratio:1.55;max-height:230px;margin-top:14px}.role-under{padding:12px}.role-under .role-ml{font-size:clamp(25px,8vw,34px)}.role-under .role-en{font-size:17px}.done-btn,.primary-btn,.add-btn,.quiet-btn{min-height:50px}.guess-buttons{gap:8px}.yes-btn,.no-btn{font-size:14px;padding:10px 6px}.score-head,.score-row{grid-template-columns:30px minmax(0,1fr) minmax(58px,auto) minmax(55px,auto);gap:5px;padding-left:8px;padding-right:8px}.score-list.final-list .score-row,.score-list.resume-list .score-row{grid-template-columns:30px minmax(0,1fr) minmax(58px,auto)}.score-name{font-size:12px}.score-total{font-size:14px}}
+  @media(max-width:350px){.top-pill{max-width:116px;white-space:normal;text-align:center;line-height:1.3}.card{padding:16px 11px}.score-head,.score-row{grid-template-columns:26px minmax(0,1fr) minmax(49px,auto) minmax(48px,auto);gap:4px;padding-left:6px;padding-right:6px}.score-list.final-list .score-row,.score-list.resume-list .score-row{grid-template-columns:26px minmax(0,1fr) minmax(52px,auto)}.score-rank{width:24px;height:24px}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation-duration:.001ms!important;animation-iteration-count:1!important}.splash-logo,.splash-fallback{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="splash" class="splash" role="status" aria-label="Loading Kallanum Policum">
+  <div class="splash-content">
+    <div class="splash-logo-stage">
+      <img class="splash-logo" src="logo.png" alt="കള്ളനും പോലീസും · Kallanum Policum" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <div class="splash-fallback" hidden>കള്ളനും പോലീസും<br>Kallanum Policum</div>
+      <i class="splash-shine" aria-hidden="true"></i>
+    </div>
+    <div class="splash-progress" aria-hidden="true"><span></span></div>
+  </div>
+  <button class="splash-skip" type="button">Tap to continue · തുടരാൻ തൊടുക</button>
+</div>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand"><img class="header-logo" src="logo.png" alt="" onerror="this.hidden=true"><div><h1>കള്ളനും പോലീസും</h1><small>KALLANUM POLICUM · PASS & PLAY</small></div></div>
+    <div class="top-pill">PASS & PLAY · കൈമാറി കളിക്കൂ</div>
+  </header>
+  <section id="app" class="card" aria-live="polite"></section>
+  <footer class="footer">One phone · Pass it carefully · Keep each role secret<br>ഒരു ഫോൺ · രഹസ്യം സൂക്ഷിക്കൂ</footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  'use strict';
+  const STORE_KEY = 'kallanum-policum-v1';
+  const ROLE_DEFS = [
+    {ml:'രാജാവ്',en:'King',points:1000,icon:'👑'},
+    {ml:'പോലീസ്',en:'Police',points:500,icon:'👮'},
+    {ml:'കള്ളൻ',en:'Thief',points:0,icon:'🕵️'},
+    {ml:'മന്ത്രി',en:'Minister',points:800,icon:'📜'},
+    {ml:'രാജ്ഞി',en:'Queen',points:900,icon:'👸'},
+    {ml:'സേനാപതി',en:'Commander',points:700,icon:'🛡️'},
+    {ml:'ഭടൻ',en:'Soldier',points:600,icon:'⚔️'},
+    {ml:'സേവകൻ',en:'Servant',points:400,icon:'🪷'},
+    {ml:'വൈദ്യൻ',en:'Doctor',points:300,icon:'🌿'},
+    {ml:'കവി',en:'Poet',points:250,icon:'✍️'},
+    {ml:'കർഷകൻ',en:'Farmer',points:200,icon:'🌾'},
+    {ml:'ദൂതൻ',en:'Messenger',points:150,icon:'📯'}
+  ];
+  const app = document.getElementById('app');
+  const toastEl = document.getElementById('toast');
+  let toastTimer;
+  let data = loadData();
+  let phase = 'setup';
+  let roles = [];
+  let currentIndex = 0;
+  let roundScores = [];
+  let decision = null;
+  let scratching = false;
+  let scratchReady = false;
+  let resetNotice = '';
+
+  function cleanPlayerList(list) {
+    return Array.isArray(list) ? list.slice(0,12).map((p,i) => ({name: String(p.name ?? '').slice(0,40), total: Math.max(0, Number(p.total)||0)})) : [];
+  }
+  function loadData(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if (!saved || !Array.isArray(saved.players)) return {players:[{name:'Player 1',total:0},{name:'Player 2',total:0},{name:'Player 3',total:0}],completed:0,started:false,inProgress:false,roundsPerSet:10,selectedRoles:null,roleSelectionCount:0};
+      const roundsPerSet=Math.min(50,Math.max(1,Number(saved.roundsPerSet)||10));
+      return {players:cleanPlayerList(saved.players),completed:Math.min(roundsPerSet,Math.max(0,Number(saved.completed)||0)),started:!!saved.started,inProgress:!!saved.inProgress,roundsPerSet,selectedRoles:Array.isArray(saved.selectedRoles)?saved.selectedRoles: null,roleSelectionCount:Math.max(0,Number(saved.roleSelectionCount)||0)};
+    } catch (_) { return {players:[{name:'Player 1',total:0},{name:'Player 2',total:0},{name:'Player 3',total:0}],completed:0,started:false,inProgress:false,roundsPerSet:10,selectedRoles:null,roleSelectionCount:0}; }
+  }
+  function persist(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({players:data.players.map(p=>({name:p.name,total:p.total})),completed:data.completed,started:data.started,inProgress:data.inProgress,roundsPerSet:data.roundsPerSet,selectedRoles:data.selectedRoles||null,roleSelectionCount:data.roleSelectionCount||0})); }
+    catch(_){ showToast('Could not save on this browser. Keep the page open.'); }
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function title(eyebrow, heading, lead=''){return `<div class="eyebrow">${eyebrow}</div><h2 class="title">${heading}</h2>${lead?`<p class="lead">${lead}</p>`:''}`;}
+  function showToast(text){toastEl.textContent=text;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2600);}
+  function roleSet(){return ROLE_DEFS.slice(0,data.players.length);}
+  function resetRoleSelection(){data.selectedRoles=roleSet().map(r=>r.en);data.roleSelectionCount=data.players.length;}
+  function ensureRoleSelection(){
+    if(!Array.isArray(data.selectedRoles)||Number(data.roleSelectionCount)!==data.players.length){resetRoleSelection();persist();return;}
+    const chosen=new Set(data.selectedRoles.filter(id=>ROLE_DEFS.some(r=>r.en===id)));
+    chosen.add('Police');chosen.add('Thief');
+    if(chosen.size>data.players.length){
+      const trimmed=['Police','Thief'];
+      for(const role of ROLE_DEFS){if(role.en!=='Police'&&role.en!=='Thief'&&chosen.has(role.en)&&trimmed.length<data.players.length)trimmed.push(role.en);}
+      data.selectedRoles=trimmed;
+    }else data.selectedRoles=ROLE_DEFS.filter(r=>chosen.has(r.en)).map(r=>r.en);
+    data.roleSelectionCount=data.players.length;
+  }
+  function selectedRoleSet(){return ROLE_DEFS.filter(r=>data.selectedRoles.includes(r.en));}
+  function normalizedName(s){return s.trim().toLocaleLowerCase();}
+  function validatePlayers(){
+    const names=data.players.map(p=>p.name.trim());
+    if(names.some(n=>!n)){showToast('Enter a name for every player · എല്ലാവർക്കും പേര് നൽകുക');return false;}
+    if(new Set(names.map(normalizedName)).size!==names.length){showToast('Names must be unique · പേരുകൾ വ്യത്യസ്തമായിരിക്കണം');return false;}
+    if(names.length<3||names.length>12){showToast('Choose 3 to 12 players · 3 മുതൽ 12 വരെ കളിക്കാർ');return false;}
+    return true;
+  }
+  function renderSetup(){
+    phase='setup';
+    ensureRoleSelection();
+    const rows=data.players.map((p,i)=>`<div class="player-row"><div class="player-number">${String(i+1).padStart(2,'0')}</div><input class="player-input" type="text" maxlength="40" autocomplete="off" aria-label="Player ${i+1} name" placeholder="Player ${i+1} · കളിക്കാരൻ ${i+1}" value="${esc(p.name)}" data-player="${i}"><button class="icon-btn remove-player" type="button" aria-label="Remove player ${i+1}" data-remove="${i}" ${data.players.length<=3?'disabled':''}>×</button></div>`).join('');
+    const startLogo=!data.started?'<div class="setup-logo"><img src="logo.png" alt="കള്ളനും പോലീസും · Kallanum Policum" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="logo-fallback" hidden>കള്ളനും പോലീസും<br>Kallanum Policum</div></div>':'';
+    app.innerHTML=`${startLogo}${title('SET UP · തയ്യാറാക്കൂ','കള്ളനും പോലീസും','Add 3–12 players. Each player gets one secret role, shuffled every round.')}<div class="section-head"><h2>Players <span class="bilingual">കളിക്കാർ</span></h2><span class="count">${data.players.length} / 12</span></div><div class="players">${rows}</div><button class="add-btn" id="addPlayer" type="button" ${data.players.length>=12?'disabled':''}>Add player / കളിക്കാരനെ ചേർക്കുക</button><div class="rule-note"><div><b>Choose roles after entering names.</b> Police and Thief are always included.<br><span lang="ml">പേരുകൾ നൽകിയ ശേഷം വേഷങ്ങൾ തിരഞ്ഞെടുക്കൂ. പോലീസും കള്ളനും എപ്പോഴും ഉൾപ്പെടും.</span></div></div><div class="section-head"><h2>Rounds per set <span class="bilingual">റൗണ്ടുകൾ</span></h2><div style="display:flex;align-items:center;gap:8px"><button class="icon-btn setting-step" type="button" data-setting="roundsPerSet" data-change="-1" aria-label="Decrease rounds per set" ${data.started||data.roundsPerSet<=1?'disabled':''}>−</button><span class="count" id="roundsValue">${data.roundsPerSet}</span><button class="icon-btn setting-step" type="button" data-setting="roundsPerSet" data-change="1" aria-label="Increase rounds per set" ${data.started||data.roundsPerSet>=50?'disabled':''}>+</button></div></div><button class="primary-btn" id="chooseRoles" type="button">Choose roles / റോളുകൾ തിരഞ്ഞെടുക്കൂ →</button>${data.started?'<button class="quiet-btn" id="resetGame" style="width:100%;margin-top:10px" type="button">New game / പുതിയ കളി</button>':''}`;
+    app.querySelectorAll('.player-input').forEach(input=>input.addEventListener('input',e=>{data.players[Number(e.target.dataset.player)].name=e.target.value;persist();}));
+    app.querySelectorAll('.remove-player').forEach(btn=>btn.addEventListener('click',()=>{if(data.players.length<=3)return;data.players.splice(Number(btn.dataset.remove),1);resetRoleSelection();persist();renderSetup();}));
+    document.getElementById('addPlayer').addEventListener('click',()=>{if(data.players.length<12){data.players.push({name:'',total:0});resetRoleSelection();persist();renderSetup();app.querySelector(`[data-player="${data.players.length-1}"]`).focus();}});
+    app.querySelectorAll('.setting-step').forEach(btn=>btn.addEventListener('click',()=>{if(data.started)return;const delta=Number(btn.dataset.change);data.roundsPerSet=Math.max(1,Math.min(50,(Number(data.roundsPerSet)||1)+delta));persist();renderSetup();}));
+    document.getElementById('chooseRoles').addEventListener('click',()=>{if(!validatePlayers())return;ensureRoleSelection();renderRolePicker();});
+    const reset=document.getElementById('resetGame'); if(reset)reset.addEventListener('click',newGame);
+  }
+  function renderRolePicker(){
+    phase='roleSelect';
+    ensureRoleSelection();
+    const selectedCount=data.selectedRoles.length;
+    const full=selectedCount>=data.players.length;
+    const rows=ROLE_DEFS.map((role,i)=>{
+      const required=role.en==='Police'||role.en==='Thief';
+      const selected=data.selectedRoles.includes(role.en);
+      const disabled=!required&&!selected&&full;
+      const status=required?'Locked · നിർബന്ധം':selected?'Selected · തിരഞ്ഞെടുത്തു':'Optional · ഐച്ഛികം';
+      const control=required?`<button class="icon-btn" type="button" disabled aria-label="${esc(role.en)} is locked and selected">✓</button>`:`<button class="icon-btn role-toggle" type="button" data-role="${esc(role.en)}" aria-label="${selected?'Remove':'Add'} ${esc(role.en)}" ${disabled?'disabled':''}>${selected?'−':'+'}</button>`;
+      return `<div class="score-row"><div class="score-rank">${String(i+1).padStart(2,'0')}</div><div><div class="score-name">${role.ml} / ${role.en}</div><div class="score-role">${status}</div></div><div class="score-total">${role.points}</div>${control}</div>`;
+    }).join('');
+    app.innerHTML=`${title('ROLE SELECTION · റോളുകൾ','Choose roles / റോളുകൾ തിരഞ്ഞെടുക്കൂ','Select exactly one role for each player. Police and Thief are always selected and locked.')}<div class="section-head"><h2>Roles / വേഷങ്ങൾ</h2><span class="count">${selectedCount} / ${data.players.length} selected · തിരഞ്ഞെടുത്തു</span></div><div class="score-list">${rows}</div><div class="rule-note"><div>When all slots are filled, remove a selected role before adding another.<br><span lang="ml">എല്ലാ സ്ഥാനങ്ങളും നിറഞ്ഞാൽ, മറ്റൊന്ന് ചേർക്കുന്നതിന് മുമ്പ് തിരഞ്ഞെടുത്ത വേഷം നീക്കുക.</span></div></div><button class="primary-btn" id="startGame" type="button" ${selectedCount!==data.players.length?'disabled':''}>Start / തുടങ്ങുക →</button><button class="quiet-btn" id="backToPlayers" style="width:100%;margin-top:10px" type="button">Edit player names / പേരുകൾ തിരുത്തുക</button>`;
+    app.querySelectorAll('.role-toggle').forEach(btn=>btn.addEventListener('click',()=>{
+      const id=btn.dataset.role;
+      const selected=new Set(data.selectedRoles);
+      if(selected.has(id)){selected.delete(id);}else if(selected.size<data.players.length){selected.add(id);}
+      data.selectedRoles=ROLE_DEFS.filter(r=>selected.has(r.en)).map(r=>r.en);
+      persist();renderRolePicker();
+    }));
+    document.getElementById('startGame').addEventListener('click',()=>{
+      if(data.selectedRoles.length!==data.players.length)return;
+      if(!validatePlayers())return;
+      if(!data.started){data.started=true;data.completed=0;data.players.forEach(p=>p.total=0);}
+      persist();startRound();
+    });
+    document.getElementById('backToPlayers').addEventListener('click',renderSetup);
+  }
+  function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array;}
+  function startRound(){
+    if(!validatePlayers())return;
+    if(data.completed>=data.roundsPerSet){renderGameOver();return;}
+    ensureRoleSelection();if(data.selectedRoles.length!==data.players.length){renderRolePicker();return;}roles=shuffle(selectedRoleSet().map(r=>({...r}))); currentIndex=0;roundScores=[];decision=null;phase='passing';data.inProgress=true;persist();renderPass();
+  }
+  function renderPass(){
+    phase='passing'; scratchReady=false; scratching=false;
+    const player=data.players[currentIndex];
+    app.innerHTML=`${title(`ROUND ${data.completed+1} OF ${data.roundsPerSet} · റൗണ്ട് ${data.completed+1} / ${data.roundsPerSet}`,'Pass the phone','Only the named player should look. Keep the screen angled away from everyone else.')}<div class="pass-bubble"><strong>Give the phone to ${esc(player.name)}</strong><span>${esc(player.name)}-ന് ഫോൺ നൽകുക</span></div><div class="progress-track" aria-label="Reveal progress"><div class="progress-fill" style="width:${(currentIndex/data.players.length)*100}%"></div></div><div class="progress-label">Player ${currentIndex+1} of ${data.players.length} · കളിക്കാരൻ ${currentIndex+1} / ${data.players.length}</div><p class="lead" style="text-align:center;margin:18px 0 10px">Scratch the card to reveal your secret role.<br><span lang="ml">രഹസ്യ വേഷം കാണാൻ കാർഡ് ചുരണ്ടുക.</span></p><div class="scratch-wrap" id="scratchWrap"><div class="role-under"><div class="role-seal">SECRET ROLE · രഹസ്യ വേഷം</div><div class="role-ml" lang="ml">${roles[currentIndex].ml}</div><div class="role-en">${roles[currentIndex].en}</div><div class="points">${roles[currentIndex].points} points · പോയിന്റ്</div></div><canvas id="scratchCanvas" aria-label="Scratch this card to reveal your role"></canvas></div><p class="scratch-hint" id="scratchHint">Use your finger or mouse · <b>ചുരണ്ടി തുറക്കൂ</b></p><button class="done-btn" id="doneBtn" type="button" disabled>Done / കഴിഞ്ഞു ✓</button>`;
+    prepareScratch();
+    document.getElementById('doneBtn').addEventListener('click',nextPlayer);
+  }
+  function prepareScratch(){
+    const canvas=document.getElementById('scratchCanvas');if(!canvas)return;
+    const wrap=document.getElementById('scratchWrap');const rect=wrap.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=Math.max(1,Math.round(rect.width*dpr));canvas.height=Math.max(1,Math.round(rect.height*dpr));
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.scale(dpr,dpr);
+    const w=rect.width,h=rect.height;
+    const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,'#d5d9cc');grad.addColorStop(.5,'#b9c3ae');grad.addColorStop(1,'#a8b7a4');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+    ctx.save();ctx.strokeStyle='#ffffff50';ctx.lineWidth=1;
+    for(let x=-h;x<w;x+=22){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+h,h);ctx.stroke();}ctx.restore();
+    ctx.fillStyle='#355444';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='800 18px system-ui, sans-serif';ctx.fillText('SCRATCH HERE · ഇവിടെ ചുരണ്ടുക',w/2,h/2-4);
+    ctx.font='700 12px system-ui, sans-serif';ctx.fillText('SCRATCH TO REVEAL',w/2,h/2+36);
+    canvas.style.width='100%';canvas.style.height='100%';
+    let lastCheck=0;
+    function point(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left),y:(e.clientY-r.top)};}
+    function begin(e){e.preventDefault();scratching=true;try{canvas.setPointerCapture(e.pointerId);}catch(_){}const p=point(e);ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(p.x,p.y,24,0,Math.PI*2);ctx.fill();}
+    function move(e){if(!scratching)return;e.preventDefault();const p=point(e);ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=48;ctx.beginPath();ctx.moveTo(move.lastX??p.x,move.lastY??p.y);ctx.lineTo(p.x,p.y);ctx.stroke();move.lastX=p.x;move.lastY=p.y;const now=Date.now();if(now-lastCheck>220){lastCheck=now;checkProgress(ctx,canvas);}}
+    function end(e){if(!scratching)return;scratching=false;move.lastX=undefined;move.lastY=undefined;checkProgress(ctx,canvas);}
+    canvas.addEventListener('pointerdown',begin,{passive:false});canvas.addEventListener('pointermove',move,{passive:false});canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('lostpointercapture',end);
+    function checkProgress(context,can,force){if(scratchReady)return;const data=context.getImageData(0,0,can.width,can.height).data;let clear=0,total=0;const stride=16;for(let i=3;i<data.length;i+=4*stride){total++;if(data[i]<100)clear++;}if(force||clear/total>.34){scratchReady=true;can.style.transition='opacity .24s ease';can.style.opacity='0';document.getElementById('doneBtn').disabled=false;const hint=document.getElementById('scratchHint');if(hint)hint.innerHTML='Role revealed · Your turn is private · <b>വേഷം കണ്ടോ? തീർന്നാൽ Done അമർത്തുക.</b>';}}
+  }
+  function nextPlayer(){if(!scratchReady)return;if(currentIndex<data.players.length-1){currentIndex++;renderPass();}else{phase='police';renderPolice();}}
+  function renderPolice(){
+    phase='police';const pi=roles.findIndex(r=>r.en==='Police');const police=data.players[pi];
+    app.innerHTML=`${title(`ROUND ${data.completed+1} OF ${data.roundsPerSet} · റൗണ്ട് ${data.completed+1} / ${data.roundsPerSet}`,'Police, make your guess','The Police is the only role shown now. Say aloud who you think the Thief is.')}<div class="police-card"><small>POLICE · പോലീസ്</small><div class="person">${esc(police.name)}</div></div><div class="question">Who do you think is the Thief?<span class="bilingual" lang="ml">കള്ളൻ ആരാണെന്ന് നിങ്ങൾ കരുതുന്നു?</span></div><div class="guess-buttons"><button class="yes-btn" type="button" data-result="yes">Yes, correct<span>ശരി · പോലീസ് കണ്ടെത്തി</span></button><button class="no-btn" type="button" data-result="no">No, wrong<span>തെറ്റ് · കണ്ടെത്തിയില്ല</span></button></div><div class="rule-note"><div>Police says their guess aloud, then tap the matching result. A confirmation comes before the scores are shown.<br><span lang="ml">പോലീസ് പേര് പറയുക, ശേഷം ശരിയായ ഫലം തിരഞ്ഞെടുക്കുക.</span></div></div><div class="undo-row"><button class="undo-btn" id="cancelRound" type="button">Cancel this round / റൗണ്ട് റദ്ദാക്കുക</button></div>`;
+    app.querySelectorAll('[data-result]').forEach(b=>b.addEventListener('click',()=>confirmDecision(b.dataset.result)));
+    document.getElementById('cancelRound').addEventListener('click',()=>{if(confirm('Cancel this unfinished round? No points will be awarded. / ഈ റൗണ്ട് റദ്ദാക്കട്ടേ?')){data.inProgress=false;persist();renderResume(true);}});
+  }
+  function confirmDecision(result){
+    const yes=result==='yes';const message=yes?'Confirm: the Police guessed correctly? / പോലീസ് ശരിയായി കണ്ടെത്തിയോ?':'Confirm: the Police guessed incorrectly? / പോലീസ് തെറ്റായി കണ്ടെത്തിയോ?';
+    if(!confirm(message))return;
+    decision=result;const policeIndex=roles.findIndex(r=>r.en==='Police');const thiefIndex=roles.findIndex(r=>r.en==='Thief');
+    roundScores=roles.map((role,i)=>{if(!yes&&i===policeIndex)return 0;if(!yes&&i===thiefIndex)return 500;return role.points;});
+    roundScores.forEach((score,i)=>data.players[i].total+=score);
+    data.completed++;data.inProgress=false;persist();renderResults();
+  }
+  function renderResults(){
+    phase='results';
+    const rows=roles.map((r,i)=>({name:data.players[i].name,role:r,points:roundScores[i],total:data.players[i].total})).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+    const list=rows.map((x,i)=>`<div class="score-row"><div class="score-rank">${i+1}</div><div><div class="score-name">${esc(x.name)}</div><div class="score-role">${x.role.ml} / ${x.role.en} · ${x.role.points} base</div></div><div class="score-round">+${x.points}</div><div class="score-total">${x.total}</div></div>`).join('');
+    const outcome=decision==='yes'?'Police guessed correctly · പോലീസ് ശരിയായി കണ്ടെത്തി':'Police guessed wrong · പോലീസ് തെറ്റായി കണ്ടെത്തി';
+    const last=data.completed>=data.roundsPerSet;
+    app.innerHTML=`${title(outcome,`Round ${data.completed} of ${data.roundsPerSet}`,'Here are the revealed roles, points for this round and running totals.')}<div class="score-head"><span>Player / കളിക്കാരൻ</span><span>Round +</span><span>Total</span></div><div class="score-list round-results">${list}</div><div class="undo-row"><button class="undo-btn" id="undoDecision" type="button">↶ Undo decision / തീരുമാനം മാറ്റുക</button></div>${last?'<button class="primary-btn" id="toWinner" type="button">See the winner / വിജയിയെ കാണുക →</button>':'<button class="primary-btn" id="nextRound" type="button">Next round / അടുത്ത റൗണ്ട് →</button>'}`;
+    document.getElementById('undoDecision').addEventListener('click',undoDecision);
+    if(last)document.getElementById('toWinner').addEventListener('click',renderGameOver);
+    else document.getElementById('nextRound').addEventListener('click',startRound);
+  }
+  function undoDecision(){
+    if(!roundScores.length)return;
+    roundScores.forEach((score,i)=>data.players[i].total=Math.max(0,data.players[i].total-score));
+    data.completed=Math.max(0,data.completed-1);data.inProgress=true;persist();roundScores=[];decision=null;renderPolice();showToast('Decision undone. Choose the result again.');
+  }
+  function renderGameOver(){
+    phase='over';data.inProgress=false;persist();
+    const sorted=data.players.map(p=>({...p})).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+    const best=sorted[0]?.total??0;
+    const winners=sorted.filter(p=>p.total===best).map(p=>p.name);
+    const board=sorted.map((p,i)=>`<div class="score-row${p.total===best?' winner':''}"><div class="score-rank">${i+1}</div><div><div class="score-name">${esc(p.name)}${p.total===best?' · Winner':''}</div><div class="score-role">${i===0?'Top score · ഉയർന്ന സ്കോർ':`Rank ${i+1} · സ്ഥാനം ${i+1}`}</div></div><div class="score-numbers"><div class="score-total">${p.total}</div><div class="score-round">points · പോയിന്റ്</div></div></div>`).join('');
+    const winnerText=winners.length>1?`Joint winners: ${winners.map(esc).join(' & ')}`:esc(winners[0]||'');
+    app.innerHTML=`${title('GAME COMPLETE · കളി പൂർത്തിയായി','Game complete!','Here is the final ranked leaderboard.')}<div class="winner-box"><h2>${winners.length>1?'Joint winners!':'Winner!'}</h2><div class="winner-names">${winnerText}</div><p>${best} points · പോയിന്റ്</p></div><div class="score-head final-head"><span>Final leaderboard · അന്തിമ പട്ടിക</span><span>Score</span></div><div class="score-list final-list">${board}</div><div class="button-row"><button class="primary-btn" id="newGame" type="button">New game / പുതിയ കളി</button><button class="quiet-btn" id="newPlayers" type="button">New players / പുതിയ കളിക്കാർ</button></div>`;
+    document.getElementById('newGame').addEventListener('click',newGame);
+    document.getElementById('newPlayers').addEventListener('click',newPlayers);
+  }
+  function newGame(){data.players.forEach(p=>p.total=0);data.completed=0;data.started=true;data.inProgress=false;persist();startRound();}
+  function newPlayers(){const roundsPerSet=data.roundsPerSet;data={players:[{name:'',total:0},{name:'',total:0},{name:'',total:0}],completed:0,started:false,inProgress:false,roundsPerSet,selectedRoles:null,roleSelectionCount:0};resetRoleSelection();roles=[];persist();renderSetup();app.querySelector('.player-input')?.focus();}
+  function renderResume(interrupted=false){
+    phase='resume';roles=[];currentIndex=0;roundScores=[];decision=null;
+    if(data.completed>=data.roundsPerSet){renderGameOver();return;}
+    const round=data.completed+1;
+    app.innerHTML=`${title('SAFE TO PASS · സുരക്ഷിതമായി തുടരാം',`Ready for round ${round}`,'Progress is saved on this device. Secret roles are never saved, so this screen is safe to show after reload.')}<div class="notice">${interrupted?'An unfinished round was reset to protect the hidden roles. Start this round again. / രഹസ്യ വേഷങ്ങൾ സംരക്ഷിക്കാൻ പൂർത്തിയാകാത്ത റൗണ്ട് പുനഃസജ്ജമാക്കി.':'All finished rounds and running scores are saved. Roles from a previous round are not shown again after reload. / പൂർത്തിയായ റൗണ്ടുകളും സ്കോറുകളും സംരക്ഷിച്ചു; പഴയ വേഷങ്ങൾ വീണ്ടും കാണിക്കില്ല.'}</div><div class="round-chip">Round ${round} of ${data.roundsPerSet} · റൗണ്ട് ${round} / ${data.roundsPerSet}</div><div class="section-head"><h2>Running scores <span class="bilingual">നിലവിലെ സ്കോർ</span></h2></div><div class="score-list resume-list">${data.players.slice().sort((a,b)=>b.total-a.total).map((p,i)=>`<div class="score-row"><div class="score-rank">${i+1}</div><div class="score-name">${esc(p.name)}</div><div class="score-numbers"><div class="score-total">${p.total}</div><div class="score-round">points</div></div></div>`).join('')}</div><button class="primary-btn" id="resumeRound" type="button">Start round ${round} / റൗണ്ട് തുടങ്ങുക →</button><button class="quiet-btn" id="editPlayers" style="width:100%;margin-top:10px" type="button">Edit players / കളിക്കാരെ തിരുത്തുക</button>`;
+    document.getElementById('resumeRound').addEventListener('click',startRound);
+    document.getElementById('editPlayers').addEventListener('click',()=>{data.started=true;data.inProgress=false;persist();renderSetup();});
+  }
+  function safeOnBack(){
+    if(phase==='passing'){
+      // A browser back action must never bring back a revealed card. Restart the current player's scratch card.
+      renderPass();showToast('Card covered again · കാർഡ് വീണ്ടും മറച്ചു');
+    } else if(phase==='results'){
+      // Result roles are memory-only; hide them on a history navigation.
+      renderResume(false);showToast('Roles hidden for privacy · വേഷങ്ങൾ മറച്ചു');
+    } else if(phase==='police'){
+      renderPolice();
+    }
+    try{history.pushState({kallanum:true},'',location.href);}catch(_){}
+  }
+  window.addEventListener('popstate',safeOnBack);
+  window.addEventListener('pageshow',event=>{if(event.persisted){if(phase==='passing')renderPass();else if(phase==='results')renderResume(false);}});
+  try{history.pushState({kallanum:true},'',location.href);}catch(_){}
+  // Reload recovery: no role assignments or round-role details are stored in localStorage.
+  if(data.started){const interrupted=data.inProgress;data.inProgress=false;persist();renderResume(interrupted);}else renderSetup();
+  const splash=document.getElementById('splash');
+  let splashClosed=false;
+  function closeSplash(){if(splashClosed)return;splashClosed=true;splash.classList.add('is-leaving');setTimeout(()=>splash.remove(),320);}
+  splash.addEventListener('pointerdown',closeSplash,{once:true});
+  splash.querySelector('.splash-skip').addEventListener('click',closeSplash,{once:true});
+  const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(closeSplash,reducedMotion?550:1700);
+})();
+</script>
+</body>
+</html>
