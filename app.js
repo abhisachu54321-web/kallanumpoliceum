@@ -187,7 +187,7 @@
     document.getElementById('newGame').addEventListener('click',newGame);
     document.getElementById('newPlayers').addEventListener('click',newPlayers);
   }
-  function newGame(){if(!confirm('Restart from Round 1? All scores will reset to zero. Player names and game settings will be kept. / റൗണ്ട് 1 മുതൽ വീണ്ടും തുടങ്ങട്ടേ? എല്ലാ സ്കോറുകളും പൂജ്യമാകും. കളിക്കാരുടെയും ക്രമീകരണങ്ങളുടെയും വിവരങ്ങൾ നിലനിൽക്കും.'))return;data.players.forEach(p=>p.total=0);data.completed=0;data.started=true;data.inProgress=false;persist();startRound();}
+  function newGame(){if(!confirm('Start a new game? Scores will reset to zero. You can review players and change rounds before starting. / പുതിയ കളി തുടങ്ങട്ടേ? എല്ലാ സ്കോറുകളും പൂജ്യമാകും. തുടങ്ങുന്നതിന് മുമ്പ് കളിക്കാരെയും റൗണ്ടുകളുടെ എണ്ണവും മാറ്റാം.'))return;data.players.forEach(p=>p.total=0);data.completed=0;data.started=false;data.inProgress=false;roles=[];currentIndex=0;roundScores=[];decision=null;persist();renderSetup();}
   function newPlayers(){const roundsPerSet=data.roundsPerSet;data={players:[{name:'',total:0},{name:'',total:0},{name:'',total:0}],completed:0,started:false,inProgress:false,roundsPerSet,selectedRoles:null,roleSelectionCount:0};resetRoleSelection();roles=[];persist();renderSetup();app.querySelector('.player-input')?.focus();}
   function renderResume(interrupted=false){
     phase='resume';roles=[];currentIndex=0;roundScores=[];decision=null;
